@@ -1,9 +1,4 @@
-bin/
-obj/
-node_modules/
-dist/
-build_output/
-*.user
-*.WebView2/
-*.zip
-SpotlightSetup.exe
+/target
+/dist
+/media
+*.msix

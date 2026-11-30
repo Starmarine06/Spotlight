@@ -1,102 +1,57 @@
-# <img src="./spotlight_logo.png" width="48" height="48" align="center" /> Spotlight for Windows
+# <img src="assets/logo.png" width="40" align="center" alt=""> Blinkseek
 
-Spotlight is a keyboard-driven search and command launcher for Windows, inspired by macOS Spotlight and Raycast. A native **WPF (.NET 9)** host renders a **React + Vite + TypeScript** UI inside WebView2.
+Press `Ctrl + Alt + Space`, start typing, hit Enter. Blinkseek opens apps and finds files on every drive in your PC.
 
----
+It's one small native program written in Rust and drawn with Direct2D, with no browser inside. On a PC with 230,000 indexed items across two drives it sat at about 34 MB of private memory and used no CPU while hidden.
+
+Blinkseek used to be called Spotlight and ran on WPF and React.
 
 ## What it does
 
-* **Instant app launcher.** Start Menu, Desktop, Store (UWP) apps and registered executables, with real icons. Type the name, the executable (`code`, `winword`), initials (`vsc`, `wt`), or even a typo (`firefx`).
-* **Instant file and folder search.** Files are indexed in memory (no external tools), so results appear as you type, ranked by name match, recency and location. Operators: `ext:pdf invoice`, `type:folder`.
-* **Learns from you.** Frequently used items rise, and what you pick for a query is remembered (`ch` → Chrome).
-* **Direct answers.** Math (`(5+3)*2`, `sqrt(16)`, `20% of 150`), unit conversion (`10 ft to m`, `72 f to c`, `2.5 gb to mb`), links and paths (`github.com`, `C:\Users`).
-* **Clipboard history.** Last 50 text items; Enter pastes into the app you were using.
-* **System actions and Windows Settings.** Lock, sleep, restart (asks to confirm), 40 Settings pages with synonyms (`bluetooth`, `vpn`, `dark mode`).
-* **Tray icon** with Open / Clipboard / Check for updates / Edit settings / Quit.
+- Opens apps by name, executable (`winword`), initials (`vsc`) or a near miss (`calcualtor`).
+- Finds files and folders on all fixed and removable drives. Filters: `ext:pdf`, `type:folder`.
+- Does sums and unit conversions as you type.
+- Switches to open windows and finds your Chrome, Edge and Brave bookmarks.
+- Finds text inside files, using the index Windows already keeps.
+- Suggests what you usually open at this time of day.
+- Takes your own entries: links, folders, programs, commands and keyword searches.
+- Keeps your last 50 copied texts.
+- Jumps to Windows settings, locks, sleeps, restarts (it asks twice).
+- Comes in light and dark.
 
-## Keyboard
+## Keys
 
-| Shortcut | Action |
+| Key | Does |
 | --- | --- |
-| `Ctrl + Alt + Space` | Show / hide Spotlight |
-| `Ctrl + Alt + C` | Open directly in clipboard history |
-| `↑ ↓`, `PgUp PgDn`, `Ctrl+N / Ctrl+P` | Move selection |
-| `Enter` | Open / run / paste |
-| `Ctrl + Enter` | Reveal in Explorer (files, apps) / copy path |
-| `Ctrl + K` | Actions menu (run as administrator, copy path, ...) |
-| `Esc` | Clear the query, then close |
-
-> **Why not Alt+Space / Ctrl+Space?** PowerToys Run claims `Alt + Space`, and input methods often swallow `Ctrl + Space`. Spotlight listens with a keyboard hook so its shortcut wins; change it in `settings.json` (`SearchHotkeys`).
-
-## Prefix modes
-
-| Prefix | Mode | Example |
-| :---: | --- | --- |
-| `<` | Files and folders only (empty = recent files) | `< budget ext:xlsx` |
-| `.` | Apps only | `. term` |
-| `*` | Clipboard history | `* npm install` |
-| `=` | Calculator | `= 2^10` |
-| `%%` | Unit converter | `%% 5 km to miles` |
-| `$` or `%` | Windows Settings | `$ bluetooth` |
-| `>` | Run in Command Prompt | `> ping 8.8.8.8` |
-| `:` | Open a registry key | `: HKCU\Software\Microsoft` |
-| `!` | Windows Services (Enter toggles) | `! spooler` |
-| `!!` | Recently used items | `!!` |
-| `#` | SHA-1 / SHA-256 of text | `# hello` |
-| `?` | Quick web answer (starts when you pause typing) | `? speed of light` |
-
-## Install and update
-
-Download **[`SpotlightSetup.exe`](https://github.com/Starmarine06/Spotlight/releases/latest/download/SpotlightSetup.exe)** from the [latest release](https://github.com/Starmarine06/Spotlight/releases/latest) and run it. It needs no administrator rights: it installs to `%LOCALAPPDATA%\Spotlight`, adds a Start Menu shortcut and a startup entry, and launches Spotlight. (Requires the [.NET 9 Desktop Runtime](https://dotnet.microsoft.com/download/dotnet/9.0) and the Edge WebView2 Runtime, which Windows 11 includes.)
-
-**Updates are a real replace, not an overlay.** Spotlight checks GitHub Releases at startup and every 6 hours; an *Update available* card appears at the top of the launcher. Pressing Enter:
-
-1. downloads the new package (progress shown on the card),
-2. waits for Spotlight to exit,
-3. extracts the package to a staging folder and verifies it,
-4. moves the **entire old version** out of the way and installs the new one (if anything fails, the old version is put back),
-5. relaunches Spotlight.
-
-Your data lives in `%LOCALAPPDATA%\Spotlight\data` (settings, clipboard history, icon cache, WebView profile) and is never touched by an update.
+| `Ctrl + Alt + Space` | Show or hide |
+| `Ctrl + Alt + C` | Clipboard history |
+| `Enter` | Open |
+| `Ctrl + Enter` | Show in Explorer |
+| `Ctrl + K` | Actions menu |
+| `Ctrl + ,` | Settings |
+| `Esc` | Clear, then close |
 
 ## Settings
 
-`%LOCALAPPDATA%\Spotlight\data\settings.json` (tray icon → *Edit settings*; restart Spotlight to apply):
+Right-click the tray icon and choose Settings, or press `Ctrl + ,` in the search box. You can change both shortcuts, bind the Copilot key on laptops that have one, pick the theme and choose which folders get searched. Changes apply at once.
 
-```json
-{
-  "SearchHotkeys": ["Ctrl+Alt+Space"],
-  "ClipboardHotkeys": ["Ctrl+Alt+C"],
-  "ExtraIndexRoots": ["D:\\Projects"],
-  "ExcludedFolders": ["node_modules", ".git"],
-  "IndexDotFolders": false,
-  "CheckForUpdates": true
-}
-```
+## Prefixes
 
-A log is kept in `data\spotlight.log` (tray icon → *Open log*).
+`<` files, `"` text inside files, `@` open windows, `^` bookmarks, `.` apps, `*` clipboard, `=` calculator, `%%` units, `$` Windows settings, `>` command prompt, `:` registry, `!` services, `!!` recent, `#` hashes, `?` web, `/` Blinkseek settings.
+
+## What gets indexed
+
+Every fixed and removable drive, minus the noise: Windows and Program Files on the system drive, AppData, dot folders, `node_modules` and the like. Network drives stay off until you turn them on. Change this under Settings, Search.
 
 ## Building
 
-Prerequisites: [.NET 9 SDK](https://dotnet.microsoft.com/download/dotnet/9.0) and [Node.js 18+](https://nodejs.org/).
+You need Rust (MSVC toolchain) and the Windows SDK.
 
 ```powershell
-.\build.ps1
+cargo test --release
+cargo build --release
+.\packaging\build-msix.ps1                                       # Store package in dist\
+cargo run --release --features media -- --media "$PWD\media"     # screenshots and trailer (needs ffmpeg)
 ```
 
-Produces in `dist\`:
-
-* `Spotlight_<version>.zip`: the app package (~1 MB). **Attach this to the GitHub release** (tag `v<version>`); the in-app updater and the installer both download it.
-* `SpotlightSetup.exe`: the first-time installer. It downloads the latest release, or installs a `Spotlight_*.zip` placed next to it (offline install).
-
-To release: bump `<Version>` in `src/Spotlight.App/Spotlight.App.csproj` and `src/Spotlight.Setup/Spotlight.Setup.csproj`, run `.\build.ps1`, then publish a GitHub release `v<version>` with the zip attached.
-
-For UI development run `npm run dev` in `src/Spotlight.UI` (a mock host serves sample data in a plain browser) and build the host in Debug, which loads `http://localhost:5173`.
-
----
-
-> Spotlight keeps clipboard history and settings only on your machine. The only network traffic is the update check against GitHub and the optional `?` web lookup.
-
-## License
-
-[MIT](LICENSE)
+[Privacy policy](PRIVACY.md) · [MIT licence](LICENSE)
