@@ -51,6 +51,7 @@ You need Rust (MSVC toolchain) and the Windows SDK.
 cargo test --release
 cargo build --release
 .\packaging\build-msix.ps1                                       # Store package in dist\
+ISCC packaging\blinkseek.iss                                      # BlinkseekSetup.exe in dist\ (Inno Setup 6)
 cargo run --release --features media -- --media "$PWD\media"     # screenshots and trailer (needs ffmpeg)
 ```
 
